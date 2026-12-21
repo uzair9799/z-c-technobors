@@ -453,9 +453,11 @@ section {
   color: rgba(26, 26, 26, 0.5);
   margin-bottom: 14px;
 }
+/* ============ OTHER CLIENTS MARQUEE ============ */
 .clmqsec {
   overflow: hidden;
   position: relative;
+  padding: 6px 0 26px;
 }
 .clmqsec::before,
 .clmqsec::after {
@@ -475,12 +477,17 @@ section {
   right: 0;
   background: linear-gradient(270deg, var(--cream), rgba(255, 248, 240, 0));
 }
-.clmqtrack {
+.clmqrow {
   display: flex;
   width: max-content;
+}
+.clmqrow1 {
   animation: clmqrun 34s linear infinite;
 }
-.clmqsec:hover .clmqtrack {
+.clmqrow2 {
+  display: none;
+}
+.clmqsec:hover .clmqrow {
   animation-play-state: paused;
 }
 .clmqset {
@@ -510,14 +517,15 @@ section {
   opacity: 1;
 }
 @keyframes clmqrun {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
-@media (max-width: 767px) {
+@keyframes clmqrunrev {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+/* Mobile: exactly two rows, opposite directions, mismatched speeds */
+@media (max-width: 767.98px) {
   .clmqitem {
     font-size: 1rem;
   }
@@ -525,7 +533,16 @@ section {
     gap: 34px;
     padding-right: 34px;
   }
+  .clmqrow1 {
+    animation: clmqrun 40s linear infinite;
+  }
+  .clmqrow2 {
+    display: flex;
+    margin-top: 14px;
+    animation: clmqrunrev 48s linear infinite;
+  }
 }
+
 
 /* ===================== CATEGORY ===================== */
 #category {
@@ -2302,3 +2319,16 @@ footer {
   .clcard { min-height: 110px; padding: 18px 12px; }
   .clcard-text span { font-size: 1.05rem; }
 }
+
+/* Mobile overflow fixes */
+@media (max-width: 767.98px) {
+  html, body {
+    overflow-x: hidden;
+  }
+  .container {
+    max-width: 100%;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
